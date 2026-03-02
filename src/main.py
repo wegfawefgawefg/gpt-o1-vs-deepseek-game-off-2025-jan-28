@@ -1,4 +1,4 @@
-"""Script entry points for launching archived pygame programs."""
+"""Top-level runner entry points for launching archived pygame programs."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def _run_file(relative_path: str) -> None:
-    repo_root = Path(__file__).resolve().parents[2]
+    repo_root = Path(__file__).resolve().parents[1]
     runpy.run_path(str(repo_root / relative_path), run_name="__main__")
 
 
@@ -41,3 +41,4 @@ def o1_roglik() -> None:
 
 def o1_roglik2() -> None:
     _run_file("src/o1/roglik2.py")
+

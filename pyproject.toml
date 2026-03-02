@@ -9,18 +9,20 @@ dependencies = [
 ]
 
 [project.scripts]
-ds-snake = "dstest.runners:ds_snake"
-ds-space-invaders = "dstest.runners:ds_space_invaders"
-ds-roguelike = "dstest.runners:ds_roguelike"
-ds-roguelike2 = "dstest.runners:ds_roguelike2"
-o1-snake = "dstest.runners:o1_snake"
-o1-space-invaders = "dstest.runners:o1_space_invaders"
-o1-roglik = "dstest.runners:o1_roglik"
-o1-roglik2 = "dstest.runners:o1_roglik2"
+ds-snake = "main:ds_snake"
+ds-space-invaders = "main:ds_space_invaders"
+ds-roguelike = "main:ds_roguelike"
+ds-roguelike2 = "main:ds_roguelike2"
+o1-snake = "main:o1_snake"
+o1-space-invaders = "main:o1_space_invaders"
+o1-roglik = "main:o1_roglik"
+o1-roglik2 = "main:o1_roglik2"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/dstest"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/main.py" = "main.py"
