@@ -1,0 +1,26 @@
+[project]
+name = "dstest"
+version = "0.1.0"
+description = "Archive of AI-generated pygame prototype comparisons (o1 vs ds)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pygame>=2.6.0",
+]
+
+[project.scripts]
+ds-snake = "dstest.runners:ds_snake"
+ds-space-invaders = "dstest.runners:ds_space_invaders"
+ds-roguelike = "dstest.runners:ds_roguelike"
+ds-roguelike2 = "dstest.runners:ds_roguelike2"
+o1-snake = "dstest.runners:o1_snake"
+o1-space-invaders = "dstest.runners:o1_space_invaders"
+o1-roglik = "dstest.runners:o1_roglik"
+o1-roglik2 = "dstest.runners:o1_roglik2"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dstest"]
